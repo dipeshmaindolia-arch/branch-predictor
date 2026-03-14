@@ -1,0 +1,196 @@
+.padding-y-lg {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.25rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .insights-grid {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+.panel-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.panel-header h3 {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.subtitle-sm {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Select Box specialized for headers */
+.select-wrapper-sm {
+  min-width: 180px;
+}
+
+.select-icon-left {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.table-filter {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-left: 2.25rem; /* space for left icon */
+  font-size: 0.85rem;
+  background: var(--bg-color);
+  border-color: var(--surface-border);
+}
+
+/* Table Styles */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cutoff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cutoff-table th, .cutoff-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.cutoff-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 600;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark'] .cutoff-table th {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.cutoff-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.cutoff-table tbody tr:hover {
+  background-color: var(--bg-color);
+}
+
+.cutoff-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  background: var(--surface-border);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Graph Styles */
+.chart-wrapper {
+  height: 350px;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.glass-panel-sm {
+  background: var(--surface-color);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px -1px var(--shadow-color);
+}
+
+.custom-tooltip {
+  min-width: 150px;
+}
+
+.tooltip-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 0.25rem;
+}
+
+.tooltip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tooltip-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.tooltip-color {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.tooltip-name {
+  color: var(--text-secondary);
+  margin-right: auto;
+}
+
+.tooltip-value {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+}

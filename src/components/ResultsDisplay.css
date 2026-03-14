@@ -1,0 +1,235 @@
+.results-section {
+  padding: 4rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.results-header h2 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.results-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+.result-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Subtle border indicator based on status */
+.card-high { border-top: 4px solid var(--status-high-text); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1); }
+.card-med { border-top: 4px solid var(--status-med-text); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.1); }
+.card-low { border-top: 4px solid var(--status-low-text); box-shadow: 0 10px 30px rgba(239, 68, 68, 0.05); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.card-header h3 {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.chance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.high-chance { background: var(--status-high-bg); color: var(--status-high-text); }
+.med-chance { background: var(--status-med-bg); color: var(--status-med-text); }
+.low-chance { background: var(--status-low-bg); color: var(--status-low-text); }
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex-grow: 1;
+}
+
+.stat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.probability-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-high .progress-bar-fill { background: var(--status-high-text); }
+.card-med .progress-bar-fill { background: var(--status-med-text); }
+.card-low .progress-bar-fill { background: var(--status-low-text); }
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--surface-border);
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--surface-border);
+}
+
+.result-card:hover .icon-btn {
+  background: var(--pantnagar-primary);
+  color: white;
+  transform: translateX(2px);
+}
+
+.no-results {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.no-results h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.no-results p {
+  color: var(--text-secondary);
+}
+
+/* Regret Risk Indicator Styles */
+.regret-risk-banner {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border-left: 4px solid transparent;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme='dark'] .regret-risk-banner {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.risk-header {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.risk-reason {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Low Risk - Green */
+.risk-low {
+  border-left-color: var(--status-high-text);
+  background: var(--status-high-bg);
+}
+.risk-low .risk-header {
+  color: var(--status-high-text);
+}
+
+/* Medium Risk - Amber */
+.risk-medium {
+  border-left-color: var(--status-med-text);
+  background: var(--status-med-bg);
+}
+.risk-medium .risk-header {
+  color: var(--status-med-text);
+}
+
+/* High Risk / Very High - Red */
+.risk-high, .risk-very-high {
+  border-left-color: var(--status-low-text);
+  background: var(--status-low-bg);
+}
+.risk-high .risk-header, .risk-very-high .risk-header {
+  color: var(--status-low-text);
+}
