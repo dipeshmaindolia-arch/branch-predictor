@@ -67,11 +67,9 @@ const ResultsDisplay = ({ results, rankInfo }) => {
               
               <div className="card-body">
                 <div className="stat-group">
-                  <span className="stat-label">Projected 2026 Cutoff</span>
-                  <span className="stat-value">{result.predictedCutoff.toLocaleString()}</span>
-                  <span className="info-subtext" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    (Base 2022: {result.baseCutoff.toLocaleString()} + 12k Buffer)
-                  </span>
+                  <span className="info-label">Projected (2026)</span>
+                  <span className="info-value text-accent">{result.predictedCutoff.toLocaleString()}</span>
+                  <span className="info-note">12k Buffer</span>
                 </div>
                 
                 <div className="probability-bar-container">

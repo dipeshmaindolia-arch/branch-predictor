@@ -10,23 +10,23 @@ const Hero = () => {
           Updated for 2026 Counseling
         </div>
         
-        <h1 className="hero-title animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+        <h1 className="hero-title animate-fade-in-up">
           Predict Your Branch at <br />
-          <span className="gradient-text">Pantnagar University</span>
+          <span className="text-gradient">Pantnagar University</span>
         </h1>
         
-        <p className="hero-subtitle animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+        <p className="hero-subtitle animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
           Enter your JEE Main rank to estimate which engineering branch you may get at GBPUAT College of Technology based on previous year trends.
         </p>
         
         <div className="hero-actions animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <a href="#predictor" className="btn btn-primary">
-            Predict Now
-            <ArrowRight size={18} className="btn-icon" />
+            <span className="flex-center gap-sm">
+              Predict Now <ArrowRight size={18} />
+            </span>
           </a>
           <a href="#cutoffs" className="btn btn-secondary">
-            View Cutoffs
-            <BarChart2 size={18} className="btn-icon" />
+            View Cutoffs <BarChart2 size={18} className="btn-icon" />
           </a>
         </div>
       </div>

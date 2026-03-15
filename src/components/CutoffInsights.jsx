@@ -23,15 +23,10 @@ const generateChartData = (branchName) => {
       OBC: branchData.OBC.HS + (bufferPerYear * 1),
       SC: branchData.SC.HS + (bufferPerYear * 1)
     },
-    { year: '2024 (Est)', 
+    { year: '2024-25 (Proj)', 
       General: branchData.General.HS + (bufferPerYear * 2), 
       OBC: branchData.OBC.HS + (bufferPerYear * 2),
       SC: branchData.SC.HS + (bufferPerYear * 2)
-    },
-    { year: '2025 (Est)', 
-      General: branchData.General.HS + (bufferPerYear * 3), 
-      OBC: branchData.OBC.HS + (bufferPerYear * 3),
-      SC: branchData.SC.HS + (bufferPerYear * 3)
     }
   ];
 };
@@ -93,9 +88,9 @@ const CutoffInsights = () => {
             <table className="cutoff-table">
               <thead>
                 <tr>
-                  <th>Category</th>
-                  <th className="text-right">Closing Rank (HS)</th>
-                  <th className="text-right">Closing Rank (OS)</th>
+                  <th>CATEGORY</th>
+                  <th className="text-right">CLOSING RANK (HS)</th>
+                  <th className="text-right">CLOSING RANK (OS)</th>
                 </tr>
               </thead>
               <tbody>
@@ -115,7 +110,7 @@ const CutoffInsights = () => {
         <div className="insights-graph-container glass-panel animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           <div className="panel-header">
             <h3>{selectedBranch} Trends (HS)</h3>
-            <p className="subtitle-sm">Historical & projected closing ranks (2022-2025)</p>
+            <p className="subtitle-sm">Historical & projected closing ranks (2022-2026)</p>
           </div>
           
           <div className="chart-wrapper">

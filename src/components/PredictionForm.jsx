@@ -1,45 +1,34 @@
 import { useState } from 'react';
-import { Search, ChevronDown, Award } from 'lucide-react';
+import { ChevronDown, Hash, Users, Globe, ArrowRight, Award } from 'lucide-react';
 import './PredictionForm.css';
 
-const CATEGORIES = [
-  { id: 'General', label: 'General / Open' },
-  { id: 'OBC', label: 'Other Backward Classes (OBC-NCL)' },
-  { id: 'EWS', label: 'Economically Weaker Section (EWS)' },
-  { id: 'SC', label: 'Scheduled Caste (SC)' },
-  { id: 'ST', label: 'Scheduled Tribe (ST)' }
-];
-
+// Updated CATEGORIES and DOMICILES structure as per the provided code edit
+const CATEGORIES = ['General', 'OBC', 'SC', 'ST', 'EWS']; // Simplified CATEGORIES
 const DOMICILES = [
   { id: 'HS', label: 'Home State (Uttarakhand)' },
-  { id: 'OS', label: 'Other State' }
+  { id: 'OS', label: 'Other State (OS)' }
 ];
 
 const PredictionForm = ({ onPredict, isLoading }) => {
-  const [rank, setRank] = useState('');
-  const [category, setCategory] = useState('General');
-  const [domicile, setDomicile] = useState('HS');
-  const [error, setError] = useState('');
+  const [formData, setFormData] = useState({
+    rank: '',
+    category: 'General',
+    domicile: 'HS'
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
-    
-    if (!rank || rank <= 0 || isNaN(rank)) {
-      setError('Please enter a valid JEE Main Rank.');
-      return;
-    }
-    
+    if (!formData.rank) return;
     onPredict({
-      rank: parseInt(rank, 10),
-      category,
-      domicile
+      rank: parseInt(formData.rank),
+      category: formData.category,
+      domicile: formData.domicile
     });
   };
 
   return (
-    <section id="predictor" className="prediction-section">
-      <div className="form-container glass-panel">
+    <section id="predictor" className="prediction-section animate-fade-in-up">
+      <div className="glass-panel form-container">
         <div className="form-header">
           <div className="icon-wrapper">
             <Award size={24} className="form-icon" />
@@ -50,61 +39,76 @@ const PredictionForm = ({ onPredict, isLoading }) => {
 
         <form onSubmit={handleSubmit} className="prediction-form">
           <div className="form-group">
-            <label htmlFor="rank">JEE Main CRL Rank</label>
+            <label htmlFor="rank">
+              <Hash size={16} className="text-accent" />
+              JEE Main CRL Rank
+            </label>
             <div className="input-wrapper">
               <input
-                id="rank"
                 type="number"
+                id="rank"
                 placeholder="e.g. 45000"
-                value={rank}
-                onChange={(e) => setRank(e.target.value)}
-                className={error ? 'input-error' : ''}
+                value={formData.rank}
+                onChange={(e) => setFormData({ ...formData, rank: e.target.value })}
+                required
               />
             </div>
-            {error && <span className="error-text">{error}</span>}
           </div>
 
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="category">Category</label>
+              <label htmlFor="category">
+                <Users size={16} />
+                Category
+              </label>
               <div className="select-wrapper">
                 <select
                   id="category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 >
                   {CATEGORIES.map(cat => (
-                    <option key={cat.id} value={cat.id}>{cat.label}</option>
+                    <option key={cat} value={cat}>{cat}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="select-icon" />
+                <ChevronDown className="select-icon" size={16} />
               </div>
             </div>
-
+            
             <div className="form-group">
-              <label htmlFor="domicile">Domicile</label>
+              <label htmlFor="domicile">
+                <Globe size={16} />
+                Domicile
+              </label>
               <div className="select-wrapper">
                 <select
                   id="domicile"
-                  value={domicile}
-                  onChange={(e) => setDomicile(e.target.value)}
+                  value={formData.domicile}
+                  onChange={(e) => setFormData({ ...formData, domicile: e.target.value })}
                 >
                   {DOMICILES.map(dom => (
                     <option key={dom.id} value={dom.id}>{dom.label}</option>
                   ))}
                 </select>
-                <ChevronDown size={16} className="select-icon" />
+                <ChevronDown className="select-icon" size={16} />
               </div>
             </div>
           </div>
-
+          
           <button 
             type="submit" 
             className={`btn btn-primary submit-btn ${isLoading ? 'loading' : ''}`}
             disabled={isLoading}
           >
-            {isLoading ? 'Analyzing...' : 'Predict Branch'}
-            {!isLoading && <Search size={18} className="btn-icon" />}
+            {isLoading ? (
+              <span className="flex-center gap-sm">
+                <div className="spinner" /> Analyzing...
+              </span>
+            ) : (
+              <span className="flex-center gap-sm">
+                Predict Branch <ArrowRight size={18} />
+              </span>
+            )}
           </button>
         </form>
       </div>

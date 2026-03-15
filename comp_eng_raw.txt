@@ -1,0 +1,10 @@
+                       Branch Category Group  Total MALE Unnamed: 4 Unnamed: 5 FEMALE Unnamed: 7 Unnamed: 8 OVERALL Unnamed: 10 Unnamed: 11          RANK RANGE         Unnamed: 13
+21    ▶  Computer Engineering            NaN    NaN  NaN        NaN        NaN    NaN        NaN        NaN     NaN         NaN         NaN                 NaN                 NaN
+22       Computer Engineering            GEN   37.0   28          1     504265      9         17      80568      37           1      504265        1 to 504,265        17 to 80,568
+23       Computer Engineering            OBC    8.0    6         19     101530      2      49572      71269       8          19      101530       19 to 101,530    49,572 to 71,269
+24       Computer Engineering             SC   12.0    8     120499     192381      4      99994     286786      12       99994      286786  120,499 to 192,381   99,994 to 286,786
+25       Computer Engineering             ST    3.0    2     146666     291455      1     233984     233984       3      146666      291455  146,666 to 291,455  233,984 to 233,984
+26       Computer Engineering            EWS    5.0    3      53033      65037      2      54461     136542       5       53033      136542    53,033 to 65,037   54,461 to 136,542
+27       Computer Engineering            TFW    3.0    3      29822      61317      0          -          -       3       29822       61317    29,822 to 61,317                   —
+28       Computer Engineering          PMSSS    3.0    2          -          -      1          -          -       3           -           -                   —                   —
+29       Computer Engineering   BRANCH TOTAL   71.0   52          1     504265     19         17     286786      71           1      504265        1 to 504,265       17 to 286,786

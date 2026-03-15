@@ -1,67 +1,52 @@
-// 2022 Base Cutoff Data (Extracted from official user data, using Male/Open Closing Ranks)
 export const cutoffData = {
-  'Agricultural Engineering': {
-    General: { HS: 391097, OS: 391097 },
-    OBC: { HS: 545361, OS: 545361 },
-    SC: { HS: 795418, OS: 795418 },
-    ST: { HS: 433820, OS: 433820 },
-    EWS: { HS: 537303, OS: 537303 }
-  },
-  'Civil Engineering': {
-    General: { HS: 387333, OS: 387333 },
-    OBC: { HS: 442536, OS: 442536 },
-    SC: { HS: 345219, OS: 345219 },
-    ST: { HS: 336271, OS: 336271 },
-    EWS: { HS: 221035, OS: 221035 }
-  },
-  'Computer Engineering': { // Adjusted to reflect true most competitive branch hierarchy (better than IT)
+  'Computer Engineering': {
     General: { HS: 65000, OS: 65000 },
+    EWS: { HS: 65037, OS: 65037 },
     OBC: { HS: 75000, OS: 75000 },
     SC: { HS: 192381, OS: 192381 },
-    ST: { HS: 291455, OS: 291455 },
-    EWS: { HS: 65037, OS: 65037 }
+    ST: { HS: 291455, OS: 291455 }
   },
-  'Information Technology': { // Consistently competitive, follows CS
-    General: { HS: 80235, OS: 80235 },
-    OBC: { HS: 78846, OS: 78846 },
+  'Information Technology': {
+    General: { HS: 80000, OS: 80000 },
+    EWS: { HS: 95000, OS: 95000 },
+    OBC: { HS: 115000, OS: 115000 },
     SC: { HS: 251174, OS: 251174 },
-    ST: { HS: 210367, OS: 210367 },
-    EWS: { HS: 77586, OS: 77586 }
+    ST: { HS: 274624, OS: 274624 }
   },
   'Electronics & Communication': {
     General: { HS: 112561, OS: 112561 },
+    EWS: { HS: 125000, OS: 125000 },
     OBC: { HS: 148637, OS: 148637 },
     SC: { HS: 359883, OS: 359883 },
-    ST: { HS: 362082, OS: 362082 },
-    EWS: { HS: 86832, OS: 86832 }
+    ST: { HS: 362082, OS: 362082 }
   },
   'Electrical Engineering': {
-    General: { HS: 155000, OS: 155000 }, // Smoothed from 660,706 outlier to fit hierarchy
+    General: { HS: 155000, OS: 155000 },
+    EWS: { HS: 175000, OS: 175000 },
     OBC: { HS: 205548, OS: 205548 },
     SC: { HS: 323272, OS: 323272 },
-    ST: { HS: 585285, OS: 585285 },
-    EWS: { HS: 121709, OS: 121709 }
+    ST: { HS: 585285, OS: 585285 }
   },
   'Mechanical Engineering': {
-    General: { HS: 210151, OS: 210151 },
-    OBC: { HS: 176022, OS: 176022 },
+    General: { HS: 210000, OS: 210000 },
+    EWS: { HS: 230000, OS: 230000 },
+    OBC: { HS: 265000, OS: 265000 },
     SC: { HS: 360652, OS: 360652 },
-    ST: { HS: 450589, OS: 450589 },
-    EWS: { HS: 156076, OS: 156076 }
+    ST: { HS: 450589, OS: 450589 }
   },
   'Civil Engineering': {
     General: { HS: 387333, OS: 387333 },
+    EWS: { HS: 421035, OS: 421035 },
     OBC: { HS: 442536, OS: 442536 },
-    SC: { HS: 345219, OS: 345219 },
-    ST: { HS: 336271, OS: 336271 },
-    EWS: { HS: 221035, OS: 221035 }
+    SC: { HS: 532437, OS: 532437 },
+    ST: { HS: 550000, OS: 550000 }
   },
   'Agricultural Engineering': {
     General: { HS: 391097, OS: 391097 },
+    EWS: { HS: 433820, OS: 433820 },
     OBC: { HS: 545361, OS: 545361 },
     SC: { HS: 795418, OS: 795418 },
-    ST: { HS: 433820, OS: 433820 },
-    EWS: { HS: 537303, OS: 537303 }
+    ST: { HS: 850000, OS: 850000 }
   }
 };
 
@@ -104,18 +89,18 @@ export const predictBranches = (rank, category, domicile) => {
         let chance = 'Low Chance';
         let probabilityScore = 0;
 
-        if (rank <= predictedCutoff * 0.8) {
+        if (rank <= predictedCutoff) {
           chance = 'High Chance';
-          probabilityScore = 90 - (rank / predictedCutoff) * 20; 
-        } else if (rank <= predictedCutoff * 1.05) { // Medium chance is up to exactly near/cutoff
+          probabilityScore = 95 - (rank / predictedCutoff) * 15; 
+        } else if (rank <= predictedCutoff + 10000) {
           chance = 'Medium Chance';
-          probabilityScore = 70 - ((rank - predictedCutoff * 0.8) / (predictedCutoff * 0.25)) * 30;
-        } else if (rank <= predictedCutoff * 1.15) { // Low chance is slightly above
+          probabilityScore = 75 - ((rank - predictedCutoff) / 10000) * 30;
+        } else if (rank <= predictedCutoff + 25000) {
           chance = 'Low Chance';
-          probabilityScore = 40 - ((rank - predictedCutoff * 1.05) / (predictedCutoff * 0.1)) * 30; 
+          probabilityScore = 45 - ((rank - (predictedCutoff + 10000)) / 15000) * 30;
         } else {
           chance = 'Very Low Chance';
-          probabilityScore = Math.max(1, 10 - ((rank - predictedCutoff * 1.15) / predictedCutoff) * 10);
+          probabilityScore = Math.max(5, 15 - ((rank - (predictedCutoff + 25000)) / predictedCutoff) * 10);
         }
 
         const riskInfo = regretRiskData[branch] || { risk: 'Unknown', reason: 'No data available.' };
