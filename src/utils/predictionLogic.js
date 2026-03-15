@@ -66,19 +66,29 @@ const regretRiskData = {
  * Formula for 2026: Predicted Rank = 2022 Closing Rank + (3000 * 4)
  */
 export const predictBranches = (rank, category, domicile) => {
-  const results = [];
+  console.log('Starting prediction for:', { rank, category, domicile });
   
-  if (!rank || rank <= 0) return results;
-
-  const RANK_BUFFER_PER_YEAR = 3000;
-  const YEARS_AFTER_2022 = 4; // Target 2026
-  const TOTAL_RANK_BUFFER = RANK_BUFFER_PER_YEAR * YEARS_AFTER_2022; // +12000
-
   return new Promise((resolve) => {
+    // Artificial delay to show the nice loading state and simulate processing
     setTimeout(() => {
+      const results = [];
+      
+      if (!rank || isNaN(rank) || rank <= 0) {
+        console.warn('Invalid rank provided to prediction logic:', rank);
+        resolve([]);
+        return;
+      }
+
+      const RANK_BUFFER_PER_YEAR = 3000;
+      const YEARS_AFTER_2022 = 4; // Target 2026
+      const TOTAL_RANK_BUFFER = RANK_BUFFER_PER_YEAR * YEARS_AFTER_2022; // +12000
+
       Object.entries(cutoffData).forEach(([branch, categories]) => {
         const branchCutoffResult = categories[category];
-        if (!branchCutoffResult) return;
+        if (!branchCutoffResult) {
+          console.log(`Skipping branch ${branch}: No data for category ${category}`);
+          return;
+        }
         
         const baseCutoff = branchCutoffResult[domicile] || branchCutoffResult['HS'];
         
@@ -116,6 +126,7 @@ export const predictBranches = (rank, category, domicile) => {
         });
       });
 
+      console.log(`Prediction complete. Found ${results.length} matching branches.`);
       results.sort((a, b) => b.probabilityScore - a.probabilityScore);
       resolve(results);
     }, 800);

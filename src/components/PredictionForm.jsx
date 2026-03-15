@@ -18,9 +18,16 @@ const PredictionForm = ({ onPredict, isLoading }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.rank) return;
+    const rankVal = parseInt(formData.rank, 10);
+    
+    if (isNaN(rankVal) || rankVal <= 0) {
+      alert("Please enter a valid CRL Rank.");
+      return;
+    }
+
+    console.log('Form submitted with data:', { ...formData, rank: rankVal });
     onPredict({
-      rank: parseInt(formData.rank),
+      rank: rankVal,
       category: formData.category,
       domicile: formData.domicile
     });
